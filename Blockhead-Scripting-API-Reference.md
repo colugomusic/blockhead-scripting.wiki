@@ -33,6 +33,8 @@ If the source buffer has more channels or more frames than the destination buffe
 
 Returns the value of the given frame.
 
+Returns zero for any out-of-bounds access.
+
 ### `inverse_lerp(a:number, b:number, t:number) -> number`
 
 Returns `(t - a) / (b - a)`.
@@ -50,3 +52,5 @@ Run the external program at `path` with the given arguments. The argument list i
 ### `set_frame(buffer:buffer, channel:number, frame:number, value:number)`
 
 Sets the given frame to the given value.
+
+Does nothing for any out-of-bounds access.
