@@ -5,7 +5,9 @@
 
 # Overview
 
-One thing to note right away is that scripts are executed entirely "offline" in a background thread, meaning there is no real-time safety requirement. If you don't understand what that means then good news - it doesn't really matter! But this note should clear up some incorrect assumptions for those coming in with existing audio programming experience. Scripts are allowed to run very slowly and do much more work than you can get away with in a traditional DSP system (but they must finish executing eventually.)
+One thing to note right away is that scripts are executed entirely "offline" in a background thread, meaning there is no real-time safety requirement. If you don't understand what that means then good news - it doesn't really matter! But this note should clear up some incorrect assumptions for those coming in with existing audio programming experience.
+
+Scripts are allowed to run very slowly and may do much more work than you would be able to get away with in a traditional DSP system (but they must finish executing eventually.)
 
 A script always needs to define one of these functions:
 
