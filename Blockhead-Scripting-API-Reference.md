@@ -3,21 +3,30 @@
 
 ## Built-in variables
 
-### `input`
+### `input` (table)
 
-The input buffer if there is one.
+Only defined for `process_input()` scripts.
 
-### `output`
+If defined, it's a table with the following fields:
 
-The output buffer.
+- `buffer`: The audio buffer.
+- `buffer_beg`: The first frame of the buffer. This may be negative because in some situations Blockhead will begin rendering to the left of the left-hand block edge. Frame zero always corresponds to the left-hand edge of the block.
+- `buffer_end`: The end of the buffer. This may overflow the right-hand edge of the block.
+- `buffer_length`: `buffer_end - buffer_beg`
 
-### progress
+The region specified by `buffer_beg` and `buffer_end` is the valid buffer region and should be filled with valid audio data (even the parts that fall outside the block bounds.)
+
+### `output` (table)
+
+Always defined. It's a table with the same fields as the input table (above.)
+
+### `progress` (number)
 
 You can optionally set this variable to indicate the completion percentage of the script execution. Blockhead will read it periodically while executing the script for the purpose of updating the progress bar.
 
 Set it to a number between 0.0 and 1.0.
 
-### SR
+### `SR` (number)
 
 The sample rate.
 
