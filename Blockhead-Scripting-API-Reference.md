@@ -35,7 +35,7 @@ Returns the value of the given frame.
 
 ### `inverse_lerp(a:number, b:number, t:number) -> number`
 
-Returns (t - a) / (b - a)
+Returns `(t - a) / (b - a)`.
 
 ### `pitch_to_freq(pitch:number) -> number`
 
