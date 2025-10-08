@@ -1,9 +1,28 @@
+1. [Overview](#overview)
+1. [Foot Guns](#foot-guns)
 1. [Built-in variables](#built-in-variables)
 1. [Built-in functions](#built-in-functions)
 
-## Built-in variables
+# Overview
 
-### `input` (table)
+One thing to note right away is that scripts are executed entirely "offline" in a background thread, meaning there is no real-time safety requirement. If you don't understand what that means then good news - it doesn't really matter! But this note should clear up some incorrect assumptions for those coming in with existing audio programming experience. Scripts are allowed to run very slowly and do much more work than you can get away with in a traditional DSP system (but they must finish executing eventually.)
+
+A script always needs to define one of these functions:
+
+- `process()`
+- `process_input()`
+
+But not both.
+
+If `process_input()` is defined then the input audio coming from the lanes above the block region will be baked before the script is executed. The baked input is then available from the `input` table (detailed below.)
+
+# Foot Guns
+
+1. There is currently no protection against writing an infinite loop, or doing other bad things that would cause the Lua VM to stall. If you do this then it will simply break Blockhead and you'll have to close and restart it.
+
+# Built-in variables
+
+## `input` (table)
 
 Only defined for `process_input()` scripts.
 
@@ -16,49 +35,49 @@ If defined, it's a table with the following fields:
 
 The region specified by `buffer_beg` and `buffer_end` is the valid buffer region and should be filled with valid audio data (even the parts that fall outside the block bounds.)
 
-### `output` (table)
+## `output` (table)
 
 Always defined. It's a table with the same fields as the input table (above.)
 
-### `progress` (number)
+## `progress` (number)
 
 You can optionally set this variable to indicate the completion percentage of the script execution. Blockhead will read it periodically while executing the script for the purpose of updating the progress bar.
 
 Set it to a number between 0.0 and 1.0.
 
-### `SR` (number)
+## `SR` (number)
 
 The sample rate.
 
-## Built-in functions
+# Built-in functions
 
-### `copy_buffer(source:buffer, destination:buffer)`
+## `copy_buffer(source:buffer, destination:buffer)`
 
 Copies the source buffer to the destination buffer.
 
 If the source buffer has more channels or more frames than the destination buffer, the overflowing frames will be ignored.
 
-### `get_frame(buffer:buffer, channel:number, frame:number) -> number`
+## `get_frame(buffer:buffer, channel:number, frame:number) -> number`
 
 Returns the value of the given frame.
 
 Returns zero for any out-of-bounds access.
 
-### `inverse_lerp(a:number, b:number, t:number) -> number`
+## `inverse_lerp(a:number, b:number, t:number) -> number`
 
 Returns `(t - a) / (b - a)`.
 
-### `pitch_to_freq(pitch:number) -> number`
+## `pitch_to_freq(pitch:number) -> number`
 
 Converts the pitch to a frequency.
 
 The precise formula is `8.1758 * pow(2.0, pitch / 12.0)`.
 
-### `run_process(path:string, [args:list])`
+## `run_process(path:string, [args:list])`
 
 Run the external program at `path` with the given arguments. The argument list is optional.
 
-### `set_frame(buffer:buffer, channel:number, frame:number, value:number)`
+## `set_frame(buffer:buffer, channel:number, frame:number, value:number)`
 
 Sets the given frame to the given value.
 
