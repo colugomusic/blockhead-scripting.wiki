@@ -59,6 +59,16 @@ Copies the source buffer to the destination buffer.
 
 If the source buffer has more channels or more frames than the destination buffer, the overflowing frames will be ignored.
 
+## `create_buffer(channel_count:integer, frame_count:integer) -> buffer`
+
+Creates a temporary audio buffer with the given number of channels and frames. This buffer only exists during execution of the script.
+
+## `create_temporary_file_path([extension:string]) -> string`
+
+Returns a file path which can be used as a temporary file. Does not actually create the file. The file extension is optional.
+
+If a file exists at this path by the end of the script execution, it will be automatically deleted.
+
 ## `get_frame(buffer:buffer, channel:number, frame:number) -> number`
 
 Returns the value of the given frame.
@@ -75,6 +85,14 @@ Converts the pitch to a frequency.
 
 The precise formula is `8.1758 * pow(2.0, pitch / 12.0)`.
 
+## `read_file_audio(path:string) -> buffer`
+
+Reads the audio file at the given path and returns the resulting audio buffer. Supported file formats are wav, mp3, flac and wavpack.
+
+## `read_file_text(path:string) -> string`
+
+Returns the contents of the text file as a string.
+
 ## `run_process(path:string, [args:list])`
 
 Run the external program at `path` with the given arguments. The argument list is optional.
@@ -84,3 +102,7 @@ Run the external program at `path` with the given arguments. The argument list i
 Sets the given frame to the given value.
 
 Does nothing for any out-of-bounds access.
+
+## `write_to_file(path:string, data:[buffer|string])`
+
+Writes the given data to the given file path. If data is a buffer, writes a .wav file. If data is a string, writes a .txt file.
