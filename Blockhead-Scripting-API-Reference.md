@@ -1,8 +1,3 @@
-1. [Overview](#overview)
-1. [Foot Guns](#foot-guns)
-1. [Built-in variables](#built-in-variables)
-1. [Built-in functions](#built-in-functions)
-
 # Overview
 
 One thing to note right away is that scripts are executed entirely "offline" in a background thread, meaning there is no real-time safety requirement. If you don't understand what that means then good news - it doesn't matter! But this note should clear up some incorrect assumptions for those coming in with existing audio programming experience.
