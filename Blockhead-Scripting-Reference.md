@@ -64,6 +64,16 @@ Returns a file path which can be used as a temporary file. Does not actually cre
 
 If a file exists at this path by the end of the script execution, it will be automatically deleted.
 
+## `find_program(name:string) -> string`
+
+Searches your list of trusted directories for a program with the given name.
+
+The program extension can be omitted. On Windows, files with '.exe', '.bat' or '.cmd' are matched.
+
+Your list of trusted directories can be set up on the Scripts page in the settings dialog.
+
+Raises a script error if the program can't be found.
+
 ## `get_frame(buffer:buffer, channel:number, frame:number) -> number`
 
 Returns the value of the given frame.
