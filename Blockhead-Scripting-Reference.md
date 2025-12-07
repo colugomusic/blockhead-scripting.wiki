@@ -118,6 +118,12 @@ Sets the given frame to the given value.
 
 Does nothing for any out-of-bounds access.
 
+## `wrap(a:number, b:number)`
+
+Returns `a - b * floor(a / b)`
+
+This is similar to Lua's `math.fmod` except it works properly for negative numbers (i.e. `wrap(-4, 10)` will return 6 instead of -4)
+
 ## `write_to_file(path:string, data:[buffer|string])`
 
 Writes the given data to the given file path. If data is a buffer, writes a .wav file. If data is a string, writes a .txt file.
