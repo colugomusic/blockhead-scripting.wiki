@@ -78,6 +78,8 @@ Raises a script error if the program can't be found.
 
 Returns the value of the given frame.
 
+`frame` can be a real number, e.g. 5.5 will return the value halfway between 5 and 6 (linearly interpolated.)
+
 Returns zero for any out-of-bounds access.
 
 ## `inverse_lerp(a:number, b:number, t:number) -> number`
