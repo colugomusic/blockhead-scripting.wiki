@@ -48,6 +48,10 @@ The sample rate.
 
 # Built-in functions
 
+## `clamp(value:number, low:number, high:number)`
+
+If `value` is within `[low, high]`, returns `value`; otherwise returns the nearest boundary.
+
 ## `copy_buffer(source:buffer, destination:buffer)`
 
 Copies the source buffer to the destination buffer.
