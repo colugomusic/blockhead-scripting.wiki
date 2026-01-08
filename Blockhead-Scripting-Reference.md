@@ -68,6 +68,19 @@ Returns a file path which can be used as a temporary file. Does not actually cre
 
 If a file exists at this path by the end of the script execution, it will be automatically deleted.
 
+## `ease_in_out_quadratic(value:number) -> number`
+
+Easing function.
+
+## `ff_to_pitch(ff:number) -> number`
+
+Aliases: `ff2p`
+
+Converts a frequency factor to a pitch offset, e.g.
+- 0.5 -> -12
+- 1.0 -> 0
+- 2.0 -> +12
+
 ## `find_program(name:string) -> string`
 
 Searches your list of trusted directories for a program with the given name.
@@ -77,6 +90,14 @@ The program extension can be omitted. On Windows, files with '.exe', '.bat' or '
 Your list of trusted directories can be set up on the Scripts page in the settings dialog.
 
 Raises a script error if the program can't be found.
+
+## freq_to_pitch(freq:number) -> number`
+
+Aliases: `f2p`
+
+Converts a frequency to a pitch using the formula:
+
+`12 * (log(frequency / 8.1758) / log(2))`
 
 ## `get_frame(buffer:buffer, channel:number, frame:number) -> number`
 
@@ -90,7 +111,18 @@ Returns zero for any out-of-bounds access.
 
 Returns `(t - a) / (b - a)`.
 
+## `pitch_to_ff(pitch:number) -> number`
+
+Aliases: `p2ff`
+
+Converts a pitch to the corresponding frequency factor, e.g.
+- -12 -> 0.5
+- 0   -> 1.0
+- +12 -> 2.0
+
 ## `pitch_to_freq(pitch:number) -> number`
+
+Aliases: `p2f`
 
 Converts the pitch to a frequency.
 
@@ -121,6 +153,16 @@ Run the external program at `path` with the given arguments. The argument list i
 Sets the given frame to the given value.
 
 Does nothing for any out-of-bounds access.
+
+## `window_linear(pos:number, beg:number, p1:number, p2:number, end:number)`
+
+Window function.
+
+`pos` should be a number between `beg` and `end`.
+
+Returns a value between `0.0` and `1.0`.
+
+<img width="275" height="207" alt="image" src="https://github.com/user-attachments/assets/1870b73e-32ae-43ec-b792-5f5875b6b71e" />
 
 ## `wrap(a:number, b:number)`
 
