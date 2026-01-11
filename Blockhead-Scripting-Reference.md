@@ -39,11 +39,11 @@ Here is a diagram showing the distinction between the `_block` range and the `_o
 
 The range of the `_input` buffer is always equal to that of the `_output` buffer.
 
-## `channel_L` (number)
+## `_channel_L` (number)
 
 Always `1`.
 
-## `channel_R` (number)
+## `_channel_R` (number)
 
 Always `2`.
 
