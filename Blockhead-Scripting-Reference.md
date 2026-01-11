@@ -6,82 +6,110 @@ Scripts are allowed to run very slowly and may do much more work than you would 
 
 A script always needs to define one of these functions:
 
-- `process()`
-- `process_input()`
+- `_process()`
+- `_process_input()`
 
 But not both.
 
-If `process_input()` is defined then the input audio coming from the lanes above the block region will be baked before the script is executed. The baked input is then available from the `input` table (detailed below.)
+If `_process_input()` is defined then the input audio coming from the lanes above the block region will be baked before the script is executed. The baked input is then available from the `_input` table (detailed below.)
+
+Scripts are always stereo (two audio channels).
 
 # Foot Guns
 
 1. There is currently no protection against writing an infinite loop, or doing other bad things that would cause the Lua VM to stall. If you do this then it will simply break Blockhead and you'll probably have to close and restart it.
 
+2. Remember that Lua uses 1-based array indexing. To be consistent with Lua, Blockhead's scripting API also uses 1-based indexing, so the first frame of an audio buffer is indexed with 1, not 0. The left and right audio channels are indexed with 1 and 2 respectively.
+
 # Built-in variables
 
-## `input` (table)
+## `_block` (table)
 
-Only defined for `process_input()` scripts.
+A table with the following fields:
+
+- `beg`: Always exactly `1`. This is the index corresponding to the audio frame just after the left-hand edge of the script block (e.g. the first frame of the block.)
+- `end`: The index corresponding to the audio frame just before the right-hand edge of the script block (e.g. the final frame of the block.)
+- `length`: An alias for `end`. This value is also the length of the block in audio frames.
+
+Note that the `_block` table should not be used to figure out the range of the input/output buffers which you should be reading from/writing to, as these buffers will often slightly overflow the left and right edges of the block.
+
+Here is a diagram showing the distinction between the `_block` range and the `_output` buffer range:
+
+<img width="455" height="304" alt="image" src="https://github.com/user-attachments/assets/a0938506-38f6-4ce3-bebd-7dc96758e167" />
+
+The range of the `_input` buffer is always equal to that of the `_output` buffer.
+
+## `channel_L` (number)
+
+Always `1`.
+
+## `channel_R` (number)
+
+Always `2`.
+
+## `_input` (table)
+
+Only defined for `_process_input()` scripts.
 
 If defined, it's a table with the following fields:
 
 - `buffer`: The audio buffer.
 - `buffer_beg`: The first frame of the buffer. This may be negative because in some situations Blockhead will begin rendering to the left of the left-hand block edge. Frame zero always corresponds to the left-hand edge of the block.
-- `buffer_end`: The end of the buffer. This may overflow the right-hand edge of the block.
-- `buffer_length`: `buffer_end - buffer_beg`
+- `buffer_end`: The last frame of the buffer. This may overflow the right-hand edge of the block.
+- `buffer_length`: `buffer_end - buffer_beg + 1`
 
-The region specified by `buffer_beg` and `buffer_end` is the valid buffer region and should be filled with valid audio data (even the parts that fall outside the block bounds.)
+The region specified by `buffer_beg` and `buffer_end` (inclusive) is the valid buffer region and should be filled with valid audio data (even the parts that fall outside the block bounds.)
 
-## `output` (table)
+## `_output` (table)
 
 Always defined. It's a table with the same fields as the input table (above.)
 
-## `progress` (number)
+## `_progress` (number)
 
 You can optionally set this variable to indicate the completion percentage of the script execution. Blockhead will read it periodically while executing the script for the purpose of updating the progress bar.
 
 Set it to a number between 0.0 and 1.0.
 
-## `SR` (number)
+## `_SR` (number)
 
 The sample rate.
 
 # Built-in functions
 
-## `clamp(value:number, low:number, high:number)`
+## `_clamp(value:number, low:number, high:number)`
 
 If `value` is within `[low, high]`, returns `value`; otherwise returns the nearest boundary.
 
-## `copy_buffer(source:buffer, destination:buffer)`
+## `_copy_buffer(source:buffer, destination:buffer)`
 
 Copies the source buffer to the destination buffer.
 
 If the source buffer has more channels or more frames than the destination buffer, the overflowing frames will be ignored.
 
-## `create_buffer(channel_count:integer, frame_count:integer) -> buffer`
+## `_create_buffer(channel_count:integer, frame_count:integer) -> buffer`
 
 Creates a temporary audio buffer with the given number of channels and frames. This buffer only exists during execution of the script.
 
-## `create_temporary_file_path([extension:string]) -> string`
+## `_create_temporary_file_path([extension:string]) -> string`
 
 Returns a file path which can be used as a temporary file. Does not actually create the file. The file extension is optional.
 
 If a file exists at this path by the end of the script execution, it will be automatically deleted.
 
-## `ease_in_out_quadratic(value:number) -> number`
+## `_ease_in_out_quadratic(value:number) -> number`
 
 Easing function.
 
-## `ff_to_pitch(ff:number) -> number`
+## `_ff_to_pitch(ff:number) -> number`
 
-Aliases: `ff2p`
+Aliases: `_ff2p`
 
 Converts a frequency factor to a pitch offset, e.g.
 - 0.5 -> -12
 - 1.0 -> 0
 - 2.0 -> +12
 
-## `find_program(name:string) -> string`
+## `_find_program(name:string) -> string`
 
 Searches your list of trusted directories for a program with the given name.
 
@@ -91,15 +119,15 @@ Your list of trusted directories can be set up on the Scripts page in the settin
 
 Raises a script error if the program can't be found.
 
-## freq_to_pitch(freq:number) -> number`
+## _freq_to_pitch(freq:number) -> number`
 
-Aliases: `f2p`
+Aliases: `_f2p`
 
 Converts a frequency to a pitch using the formula:
 
 `12 * (log(frequency / 8.1758) / log(2))`
 
-## `get_frame(buffer:buffer, channel:number, frame:number) -> number`
+## `_get_frame(buffer:buffer, channel:number, frame:number) -> number`
 
 Returns the value of the given frame.
 
@@ -107,54 +135,54 @@ Returns the value of the given frame.
 
 Returns zero for any out-of-bounds access.
 
-## `inverse_lerp(a:number, b:number, t:number) -> number`
+## `_inverse_lerp(a:number, b:number, t:number) -> number`
 
 Returns `(t - a) / (b - a)`.
 
-## `pitch_to_ff(pitch:number) -> number`
+## `_pitch_to_ff(pitch:number) -> number`
 
-Aliases: `p2ff`
+Aliases: `_p2ff`
 
 Converts a pitch to the corresponding frequency factor, e.g.
 - -12 -> 0.5
 - 0   -> 1.0
 - +12 -> 2.0
 
-## `pitch_to_freq(pitch:number) -> number`
+## `_pitch_to_freq(pitch:number) -> number`
 
-Aliases: `p2f`
+Aliases: `_p2f`
 
 Converts the pitch to a frequency.
 
 The precise formula is `8.1758 * pow(2.0, pitch / 12.0)`.
 
-## `read_file_audio(path:string) -> buffer`
+## `_read_file_audio(path:string) -> buffer`
 
 Reads the audio file at the given path and returns the resulting audio buffer. Supported file formats are wav, mp3, flac and wavpack.
 
-## `read_file_text(path:string) -> string`
+## `_read_file_text(path:string) -> string`
 
 Returns the contents of the text file as a string.
 
-## `rng() -> number`
+## `_rng() -> number`
 
 Returns a random number between 0.0 and 1.0.
 
-## `rng_seed(seed:integer) -> number`
+## `_rng_seed(seed:integer) -> number`
 
 Sets the seed for the random number generator.
 
-## `run_process(path:string, [args:list])`
+## `_run_process(path:string, [args:list])`
 
 Run the external program at `path` with the given arguments. The argument list is optional.
 
-## `set_frame(buffer:buffer, channel:number, frame:number, value:number)`
+## `_set_frame(buffer:buffer, channel:number, frame:number, value:number)`
 
 Sets the given frame to the given value.
 
 Does nothing for any out-of-bounds access.
 
-## `window_linear(pos:number, beg:number, p1:number, p2:number, end:number)`
+## `_window_linear(pos:number, beg:number, p1:number, p2:number, end:number)`
 
 Window function.
 
@@ -164,12 +192,12 @@ Returns a value between `0.0` and `1.0`.
 
 <img width="275" height="207" alt="image" src="https://github.com/user-attachments/assets/1870b73e-32ae-43ec-b792-5f5875b6b71e" />
 
-## `wrap(a:number, b:number)`
+## `_wrap(a:number, b:number)`
 
 Returns `a - b * floor(a / b)`
 
-This is similar to Lua's `math.fmod` except it works properly for negative numbers (i.e. `wrap(-4, 10)` will return 6 instead of -4)
+This is similar to Lua's `math.fmod` except it works properly for negative numbers (i.e. `_wrap(-4, 10)` will return 6 instead of -4)
 
-## `write_to_file(path:string, data:[buffer|string])`
+## `_write_to_file(path:string, data:[buffer|string])`
 
 Writes the given data to the given file path. If data is a buffer, writes a .wav file. If data is a string, writes a .txt file.
