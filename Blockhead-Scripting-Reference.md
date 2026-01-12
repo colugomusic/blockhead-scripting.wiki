@@ -78,6 +78,8 @@ The sample rate.
 
 ## `_af_to_db(af:number) -> number`
 
+Aliases: `_af2db`
+
 Convert amplitude factor to decibels.
 
 ## `_clamp(value:number, low:number, high:number) -> number`
@@ -101,6 +103,8 @@ Returns a file path which can be used as a temporary file. Does not actually cre
 If a file exists at this path by the end of the script execution, it will be automatically deleted.
 
 ## `_db_to_af(db:number) -> number`
+
+Aliases: `_db2af`
 
 Convert decibels to amplitude factor.
 
