@@ -76,7 +76,11 @@ The sample rate.
 
 # Built-in functions
 
-## `_clamp(value:number, low:number, high:number)`
+## `_af_to_db(af:number) -> number`
+
+Convert amplitude factor to decibels.
+
+## `_clamp(value:number, low:number, high:number) -> number`
 
 If `value` is within `[low, high]`, returns `value`; otherwise returns the nearest boundary.
 
@@ -95,6 +99,10 @@ Creates a temporary audio buffer with the given number of channels and frames. T
 Returns a file path which can be used as a temporary file. Does not actually create the file. The file extension is optional.
 
 If a file exists at this path by the end of the script execution, it will be automatically deleted.
+
+## `_db_to_af(db:number) -> number`
+
+Convert decibels to amplitude factor.
 
 ## `_ease_in_out_quadratic(value:number) -> number`
 
