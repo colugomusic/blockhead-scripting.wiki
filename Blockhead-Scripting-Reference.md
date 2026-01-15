@@ -194,6 +194,10 @@ Sets the given frame to the given value.
 
 Does nothing for any out-of-bounds access.
 
+## `_tanh(value:number) -> number`
+
+Returns the hyperbolic tangent of `value`.
+
 ## `_window_linear(pos:number, beg:number, p1:number, p2:number, end:number)`
 
 Window function.
