@@ -161,9 +161,9 @@ Mixes the frames of the two input buffers together, writing the final values to 
 
 The argument `x` is a number between 0 and 1 denoting the crossfade between `input1` and `input2`. e.g.
 
-If `x == 0.0`: `input1` is fully heard and `input2` is silent.
-If `x == 0.5`: `input1` and `input2` are both played at half their original volume.
-If `x == 1.0`: `input1` is silent and `input2` is fully heard.
+- If `x == 0.0`: `input1` is fully heard and `input2` is silent.
+- If `x == 0.5`: `input1` and `input2` are both played at half their original volume.
+- If `x == 1.0`: `input1` is silent and `input2` is fully heard.
 
 The number of channels and frames written will be however many channels and frames the output buffer has.
 
