@@ -155,7 +155,7 @@ Returns `(t - a) / (b - a)`.
 
 Returns `true` if the entire buffer is silent.
 
-## `_mix(input1:buffer, input2:buffer, x:number, output:buffer) -> number`
+## `_mix(input1:buffer, input2:buffer, x:number, output:buffer)`
 
 Mixes the frames of the two input buffers together, writing the final values to the output buffer.
 
