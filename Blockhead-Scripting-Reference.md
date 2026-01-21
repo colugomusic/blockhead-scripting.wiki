@@ -151,6 +151,26 @@ Returns zero for any out-of-bounds access.
 
 Returns `(t - a) / (b - a)`.
 
+## `_is_silent(signal:buffer) -> bool`
+
+Returns `true` if the entire buffer is silent.
+
+## `_mix(input1:buffer, input2:buffer, x:number, output:buffer) -> number`
+
+Mixes the frames of the two input buffers together, writing the final values to the output buffer.
+
+The argument `x` is a number between 0 and 1 denoting the crossfade between `input1` and `input2`. e.g.
+
+If `x == 0.0`: `input1` is fully heard and `input2` is silent.
+If `x == 0.5`: `input1` and `input2` are both played at half their original volume.
+If `x == 1.0`: `input1` is silent and `input2` is fully heard.
+
+The number of channels and frames written will be however many channels and frames the output buffer has.
+
+The range of frames written is from `output.beg` to `output.end`.
+
+If either of the input buffers does not contain a required frame (because either the channel or the frame is out of bounds), then that frame will be treated as if it exists, but is silent.
+
 ## `_pitch_to_ff(pitch:number) -> number`
 
 Aliases: `_p2ff`
@@ -197,6 +217,16 @@ Does nothing for any out-of-bounds access.
 ## `_tanh(value:number) -> number`
 
 Returns the hyperbolic tangent of `value`.
+
+## `_to_mono(source:buffer) -> buffer`
+
+Aliases: `_to_mono_mix`
+
+Creates a new mono audio buffer by mixing all the channels of the source buffer.
+
+## `_to_mono(source:buffer, channel:number) -> buffer`
+
+Creates a new mono audio buffer from the given channel of the source buffer.
 
 ## `_window_linear(pos:number, beg:number, p1:number, p2:number, end:number)`
 
