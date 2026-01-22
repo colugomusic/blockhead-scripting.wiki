@@ -13,7 +13,7 @@ But not both.
 
 If `_process_input()` is defined then the input audio coming from the lanes above the block region will be baked before the script is executed. The baked input is then available from the `_input` table (detailed below.)
 
-Scripts are always stereo (two audio channels).
+The input and output buffers are always stereo (two audio channels).
 
 # Foot Guns
 
