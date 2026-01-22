@@ -196,14 +196,6 @@ Reads the audio file at the given path and returns the resulting audio buffer. S
 
 Returns the contents of the text file as a string.
 
-## `_rng() -> number`
-
-Returns a random number between 0.0 and 1.0.
-
-## `_rng_seed(seed:integer) -> number`
-
-Sets the seed for the random number generator.
-
 ## `_run_process(path:string, [args:list])`
 
 Run the external program at `path` with the given arguments. The argument list is optional.
