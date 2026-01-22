@@ -54,7 +54,7 @@ Only defined for `_process_input()` scripts.
 If defined, it's a table with the following fields:
 
 - `buffer`: The audio buffer.
-- `buffer_beg`: The first frame of the buffer. This may be negative because in some situations Blockhead will begin rendering to the left of the left-hand block edge. Frame zero always corresponds to the left-hand edge of the block.
+- `buffer_beg`: The first frame of the buffer. This may be negative because in some situations Blockhead will begin rendering to the left of the left-hand block edge. Frame 1 always corresponds to the frame just after the left-hand edge of the block.
 - `buffer_end`: The last frame of the buffer. This may overflow the right-hand edge of the block.
 - `buffer_length`: `buffer_end - buffer_beg + 1`
 
