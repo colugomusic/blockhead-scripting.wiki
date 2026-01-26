@@ -27,9 +27,8 @@ The input and output buffers are always stereo (two audio channels).
 
 A table with the following fields:
 
-- `frame_beg`: Always exactly `1`. This is the index corresponding to the audio frame just after the left-hand edge of the script block (e.g. the first frame of the block.)
-- `frame_end`: The index corresponding to the audio frame just before the right-hand edge of the script block (e.g. the final frame of the block.)
-- `length`: An alias for `frame_end`. This value is also the length of the block in audio frames.
+- `beg`: Always exactly `1`. This is the index corresponding to the audio frame just after the left-hand edge of the script block (e.g. the first frame of the block.)
+- `length`: The length of the block in audio frames, and also the index corresponding to the audio frame just before the right-hand edge of the script block (e.g. the final frame of the block.)
 
 Note that the `_block` table should not be used to figure out the range of the input/output buffers which you should be reading from/writing to, as these buffers will often slightly overflow the left and right edges of the block.
 
