@@ -77,8 +77,10 @@ The sample rate.
 
 There are two standard library modules which activate workspace tempo information in the script. You can import these modules using the lines:
 
-`require('stdlib/tempo/ws-bpm')`
-`require('stdlib/tempo/ws-tick')`
+```lua
+require('stdlib/tempo/ws-bpm')
+require('stdlib/tempo/ws-tick')
+```
 
 Using either of these modules in the script will cause the script to re-execute in response to changes to the workspace tempo associated with the block.
 
