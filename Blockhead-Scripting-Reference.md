@@ -73,6 +73,59 @@ Set it to a number between 0.0 and 1.0.
 
 The sample rate.
 
+# Workspace tempo variables (Blockhead v0.48.0+)
+
+There are two standard library modules which activate workspace tempo information in the script. You can import these modules using the lines:
+
+`require('stdlib/tempo/ws-bpm')`
+`require('stdlib/tempo/ws-tick')`
+
+Using either of these modules in the script will cause the script to re-execute in response to changes to the workspace tempo associated with the block.
+
+Importing `ws-bpm` will activate the following variables:
+
+- `_ws_bpm`
+- `_ws_ticks_per_beat`
+
+Importing `ws-tick` will activate the following variables:
+
+- `_ws_tick`
+- `_ws_tick_phase`
+
+Blockhead automatically finds the associated workspace tempo by starting at the left-hand edge of the block and searching to the left for the nearest tempo guide on the workspace affecting the script block.
+
+If `ws-bpm` is imported, the script will re-execute any time the associated tempo configuration changes changes (i.e. the size or timing configuration of the associated tempo guide)
+If `ws-tick` is imported, the script will also re-execute any time the position of the associated tempo guide changes, relative to the position of the script block.
+
+These variables will just hold a default value if:
+
+- The associated module wasn't imported
+- There is no tempo guide associated with the script block
+
+## `_ws_bpm` (number)
+
+The BPM of associated tempo guide.
+
+Default: `120`
+
+## `_ws_ticks_per_beat` (number)
+
+The number of ticks for each beat (this is the middle slider on the tempo guide.)
+
+Default: `4`
+
+## `_ws_tick` (number)
+
+The (0-based) tick index at the left-hand edge of the script block. For example if the left-hand edge of the associated tempo guide is 64 ticks to the left of the left-hand edge of the script block then this will be `64`.
+
+Default: `0`
+
+## `_ws_tick_phase` (number)
+
+A number between `0.0...1.0` indicating the progress through the tick at the left-hand edge of the script block. For example if halfway between two ticks this would be `0.5`.
+
+Default: `0.0`
+
 # Built-in functions
 
 ## `_af_to_db(af:number) -> number`
@@ -80,6 +133,10 @@ The sample rate.
 Aliases: `_af2db`
 
 Convert amplitude factor to decibels.
+
+## `_block_bpm(beats:number) -> number` (Blockhead v0.48.0+)
+
+Interprets the length of the script block as a bar, and returns the BPM assuming the given number of beats per bar.
 
 ## `_clamp(value:number, low:number, high:number) -> number`
 
@@ -130,7 +187,7 @@ Your list of trusted directories can be set up on the Scripts page in the settin
 
 Raises a script error if the program can't be found.
 
-## _freq_to_pitch(freq:number) -> number`
+## `_freq_to_pitch(freq:number) -> number`
 
 Aliases: `_f2p`
 
