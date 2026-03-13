@@ -34,7 +34,7 @@ Note that the `_block` table should not be used to figure out the range of the i
 
 Here is a diagram showing the distinction between the `_block` range and the `_output` buffer range:
 
-<img width="480" height="294" alt="image" src="https://github.com/user-attachments/assets/276b752f-a7b8-41e4-96b7-86179735bf10" />
+<img width="480" height="294" alt="image" src="https://github.com/user-attachments/assets/a099281b-8a3d-443e-8bfb-0b6d8a92c88a" />
 
 The range of the `_input` buffer is always equal to that of the `_output` buffer.
 
