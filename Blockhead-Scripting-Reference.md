@@ -150,6 +150,14 @@ Copies the source buffer to the destination buffer.
 
 If the source buffer has more channels or more frames than the destination buffer, the overflowing frames will be ignored.
 
+## `_count_silent_frames_left(buffer:buffer) -> integer` (Blockhead v0.48.0+)
+
+Returns the number of silent frames at the start of the buffer.
+
+## `_count_silent_frames_right(buffer:buffer) -> integer` (Blockhead v0.48.0+)
+
+Returns the number of silent frames at the end of the buffer.
+
 ## `_create_buffer(channel_count:integer, frame_count:integer) -> buffer`
 
 Creates a temporary audio buffer with the given number of channels and frames. This buffer only exists during execution of the script.
@@ -165,6 +173,10 @@ If a file exists at this path by the end of the script execution, it will be aut
 Aliases: `_db2af`
 
 Convert decibels to amplitude factor.
+
+## `_debug_log(...)`
+
+Print any number of arguments to the debug log. The debug log can be opened by right-clicking on the Block and selecting "Open In Development Panel".
 
 ## `_ease_in_out_quadratic(value:number) -> number`
 
