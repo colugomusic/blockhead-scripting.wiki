@@ -130,6 +130,23 @@ Default: `0.0`
 
 # Built-in functions
 
+All functions listed here can alternatively be called by passing a single table containing named arguments to the function. For example,
+instead of:
+
+```lua
+_clamp(value, 0, 10)
+```
+
+You can instead write:
+
+```lua
+_clamp({
+    value = value,
+    low   = 0,
+    high  = 10
+})
+```
+
 ## `_af_to_db(af:number) -> number`
 
 Aliases: `_af2db`
@@ -144,11 +161,49 @@ Interprets the length of the script block as a bar, and returns the BPM assuming
 
 If `value` is within `[low, high]`, returns `value`; otherwise returns the nearest boundary.
 
-## `_copy_buffer(source:buffer, destination:buffer)`
+## `_copy_buffer(source:buffer, destination:buffer, [source_beg:integer], [source_end:integer], [destination_beg:integer], [source_channels:table], [destination_channels:table])`
 
 Copies the source buffer to the destination buffer.
 
 If the source buffer has more channels or more frames than the destination buffer, the overflowing frames will be ignored.
+
+Only `source` and `destination` are required. The other arguments are optional.
+
+- `source_beg`: The start of the source region to copy. Default: `source.buffer_beg`
+- `source_end`: The end of the source region to copy. Default: `source.buffer_end`
+- `destination_beg`: The start of the destination region to copy the frames into. Default: `destination.buffer_beg`
+- `source_channels`: A list of integers specifying the source channels to copy. Default: `{ _channel_L, _channel_R }`
+- `destination_channels`: A list of integers specifying the destination channels to write into. Default: `{ _channel_L, _channel_R }`
+
+Blockhead will try to "do the right thing" as much as possible in cases where optional arguments are omitted or channels don't match up, for example:
+
+```lua
+_copy_buffer({
+    source = src,
+    destination = dst,
+    source_channels = { _channel_L }
+})
+```
+This will copy the left channel of the source to both destination channels.
+
+```lua
+_copy_buffer({
+    source = src,
+    destination = dst,
+    source_channels = { _channel_R, _channel_L }
+})
+```
+This will swap the left and right channels.
+
+```lua
+_copy_buffer({
+    source = src,
+    destination = dst,
+    destination_channels = { _channel_R }
+})
+```
+This will copy the left channel of the source buffer to the right channel of the destination buffer. The right channel of the destination buffer will be unchanged.
+
 
 ## `_count_silent_frames_left(buffer:buffer) -> integer` (Blockhead v0.48.0+)
 
