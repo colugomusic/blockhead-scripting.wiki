@@ -165,7 +165,7 @@ If `value` is within `[low, high]`, returns `value`; otherwise returns the neare
 
 Copies the source buffer to the destination buffer.
 
-If the source buffer has more channels or more frames than the destination buffer, the overflowing frames will be ignored.
+If a region is specified which overflows the edge of a buffer, the overflowing frames will be ignored.
 
 Only `source` and `destination` are required. The other arguments are optional.
 
