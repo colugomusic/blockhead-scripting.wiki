@@ -46,6 +46,23 @@ Always `1`.
 
 Always `2`.
 
+## Easing curves (integers) (Blockhead v0.48.0+)
+
+These can be used as the `curve` argument to the `_ease()` function.
+
+- `_ease_curve_back`
+- `_ease_curve_quadratic`
+- `_ease_curve_quartic`
+
+## Easing modes (integers) (Blockhead v0.48.0+)
+
+These can be used as the `mode` argument to the `_ease()` function.
+
+- `_ease_mode_in`
+- `_ease_mode_in_out`
+- `_ease_mode_out`
+- `_ease_mode_out_in`
+
 ## `_input` (table)
 
 Only defined for `_process_input()` scripts.
@@ -233,7 +250,26 @@ Convert decibels to amplitude factor.
 
 Print any number of arguments to the debug log. The debug log can be opened by right-clicking on the Block and selecting "Open In Development Panel".
 
-## `_ease_in_out_quadratic(value:number) -> number`
+## `_ease(value:number, curve:integer, mode:integer, [back_strength:number]) -> number` (Blockhead v0.48.0+)
+
+Easing function with various modes.
+
+Valid `curve` values:
+
+- `_ease_curve_back`
+- `_ease_curve_quadratic`
+- `_ease_curve_quartic`
+
+Valid `mode` values:
+
+- `_ease_mode_in`
+- `_ease_mode_in_out`
+- `_ease_mode_out`
+- `_ease_mode_out_in`
+
+The optional `back_strength` argument is only applied to `_ease_curve_back` curves.
+
+## `_ease_in_out_quadratic(value:number) -> number` (Removed in Blockhead v0.48.0)
 
 Easing function.
 
